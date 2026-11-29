@@ -1,0 +1,22 @@
+# Secrets & local environment
+.env
+*.env
+!.env.example
+!backend/.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Node / Vite
+node_modules/
+frontend/dist/
+*.local
+
+# IDE / Cache
+.figma-cache/
+.DS_Store
+Thumbs.db

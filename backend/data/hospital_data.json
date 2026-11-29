@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "hospital": "Malegaon District Government Hospital",
+    "timings": "09:00 AM – 01:00 PM",
+    "days": {
+      "today":     "2026-11-27",
+      "tomorrow":  "2026-11-28",
+      "day_after": "2026-11-29"
+    },
+    "day_labels": {
+      "hi": { "today": "aaj", "tomorrow": "kal", "day_after": "parso" },
+      "mr": { "today": "aaj", "tomorrow": "udya", "day_after": "parva" }
+    }
+  },
+  "departments": {
+    "Paediatrics": {
+      "room": 5,
+      "time": "10:00 AM",
+      "doctor": "Doctor Sharma",
+      "icon": "child",
+      "hi_name": "बच्चों के डॉक्टर",
+      "mr_name": "बालरोग विभाग",
+      "hi_spoken": "Paediatrics, yaani bachchon ke doctor",
+      "mr_spoken": "Baalarog vibhaag"
+    },
+    "General Medicine": {
+      "room": 1,
+      "time": "09:00 AM",
+      "doctor": "Doctor Deshmukh",
+      "icon": "medicine",
+      "hi_name": "सामान्य चिकित्सा",
+      "mr_name": "सर्वसाधारण विभाग",
+      "hi_spoken": "General Medicine",
+      "mr_spoken": "Saarvjanik arogya vibhaag"
+    },
+    "Dental": {
+      "room": 3,
+      "time": "10:30 AM",
+      "doctor": "Doctor Kulkarni",
+      "icon": "tooth",
+      "hi_name": "दाँत विभाग",
+      "mr_name": "दंत विभाग",
+      "hi_spoken": "Dental, yaani daant ke doctor",
+      "mr_spoken": "Dant vibhaag"
+    },
+    "Eye": {
+      "room": 7,
+      "time": "09:30 AM",
+      "doctor": "Doctor Patel",
+      "icon": "eye",
+      "hi_name": "नेत्र विभाग",
+      "mr_name": "नेत्र विभाग",
+      "hi_spoken": "Eye, yaani aankh ke doctor",
+      "mr_spoken": "Netra vibhaag"
+    },
+    "Gynaecology": {
+      "room": 9,
+      "time": "10:00 AM",
+      "doctor": "Doctor Joshi",
+      "icon": "maternity",
+      "hi_name": "स्त्री रोग विभाग",
+      "mr_name": "स्त्रीरोग विभाग",
+      "hi_spoken": "Gynaecology, yaani mahila doctor",
+      "mr_spoken": "Streeroga vibhaag"
+    },
+    "Orthopaedics": {
+      "room": 11,
+      "time": "11:00 AM",
+      "doctor": "Doctor Pawar",
+      "icon": "bone",
+      "hi_name": "हड्डी रोग विभाग",
+      "mr_name": "अस्थिरोग विभाग",
+      "hi_spoken": "Orthopaedics, yaani haddi ke doctor",
+      "mr_spoken": "Asthiroga vibhaag"
+    }
+  },
+  "slots": {
+    "Paediatrics": {
+      "2026-11-27": { "total": 40, "booked": 28, "next_token": 29 },
+      "2026-11-28": { "total": 40, "booked": 0,  "next_token": 1  },
+      "2026-11-29": { "total": 40, "booked": 5,  "next_token": 6  }
+    },
+    "General Medicine": {
+      "2026-11-27": { "total": 40, "booked": 15, "next_token": 16 },
+      "2026-11-28": { "total": 40, "booked": 0,  "next_token": 1  },
+      "2026-11-29": { "total": 40, "booked": 3,  "next_token": 4  }
+    },
+    "Dental": {
+      "2026-11-27": { "total": 40, "booked": 8,  "next_token": 9  },
+      "2026-11-28": { "total": 40, "booked": 0,  "next_token": 1  },
+      "2026-11-29": { "total": 40, "booked": 0,  "next_token": 1  }
+    },
+    "Eye": {
+      "2026-11-27": { "total": 40, "booked": 22, "next_token": 23 },
+      "2026-11-28": { "total": 40, "booked": 0,  "next_token": 1  },
+      "2026-11-29": { "total": 40, "booked": 7,  "next_token": 8  }
+    },
+    "Gynaecology": {
+      "2026-11-27": { "total": 40, "booked": 5,  "next_token": 6  },
+      "2026-11-28": { "total": 40, "booked": 0,  "next_token": 1  },
+      "2026-11-29": { "total": 40, "booked": 0,  "next_token": 1  }
+    },
+    "Orthopaedics": {
+      "2026-11-27": { "total": 40, "booked": 18, "next_token": 19 },
+      "2026-11-28": { "total": 40, "booked": 0,  "next_token": 1  },
+      "2026-11-29": { "total": 40, "booked": 2,  "next_token": 3  }
+    }
+  },
+  "queue": {
+    "Paediatrics":     { "current_token": 30, "avg_min_per_token": 4 },
+    "General Medicine":{ "current_token": 15, "avg_min_per_token": 5 },
+    "Dental":          { "current_token": 8,  "avg_min_per_token": 6 },
+    "Eye":             { "current_token": 22, "avg_min_per_token": 3 },
+    "Gynaecology":     { "current_token": 5,  "avg_min_per_token": 7 },
+    "Orthopaedics":    { "current_token": 18, "avg_min_per_token": 5 }
+  }
+}

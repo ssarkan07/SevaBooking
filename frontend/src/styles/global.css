@@ -1,0 +1,1340 @@
+/* ==========================================================
+   global.css — SevaBooking Design System (from Figma)
+   ========================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  /* SevaBooking Palette */
+  --sb-bg:            #F4F7F6;
+  --sb-card:          #FFFFFF;
+  --sb-teal:          #0B6E5B;
+  --sb-teal-dark:     #074E40;
+  --sb-mint:          #E1F2EE;
+  --sb-mint-text:     #0B6E5B;
+  --sb-amber:         #EA8C1E;
+  --sb-amber-soft:    #FDF1D6;
+  --sb-amber-text:    #8A5300;
+  --sb-green-border:  #4CAF50;
+  --sb-red:           #B8201E;
+  --sb-border:        #E0E8E5;
+  --sb-text:          #1A2421;
+  --sb-text-muted:    #5C6B67;
+
+  --font-body: 'Noto Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-deva: 'Noto Sans Devanagari', 'Noto Sans', sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-full: 9999px;
+}
+
+html, body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--sb-text);
+  background: var(--sb-bg);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: 440px;
+  margin: 0 auto;
+  background: var(--sb-bg);
+  position: relative;
+}
+
+/* ── Top Header ── */
+.seva-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--sb-card);
+  border-bottom: 1px solid var(--sb-border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.seva-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.seva-header__logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--sb-teal);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.seva-header__title {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--sb-text);
+  line-height: 1.15;
+}
+
+.seva-header__sub {
+  font-family: var(--font-deva);
+  font-size: 13px;
+  color: var(--sb-text-muted);
+}
+
+.seva-header__lang {
+  background: var(--sb-mint);
+  color: var(--sb-teal);
+  font-family: var(--font-deva);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ── Main Scrollable Stage ── */
+.seva-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+/* ── Assistant Prompt Bubble ── */
+.prompt-bubble {
+  background: var(--sb-mint);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.prompt-bubble__icon {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 50%;
+  background: var(--sb-teal);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.prompt-bubble__text {
+  font-family: var(--font-deva);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--sb-text);
+  line-height: 1.4;
+}
+
+/* ── User Speech Bubble ── */
+.user-bubble {
+  align-self: flex-end;
+  max-width: 90%;
+  background: var(--sb-card);
+  border: 2px solid var(--sb-teal);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  box-shadow: 0 2px 10px rgba(11, 110, 91, 0.08);
+}
+
+.user-bubble__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--sb-text-muted);
+  margin-bottom: 4px;
+}
+
+.user-bubble__badge {
+  background: var(--sb-mint);
+  color: var(--sb-teal);
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+}
+
+.user-bubble__text {
+  font-family: var(--font-deva);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--sb-text);
+  line-height: 1.4;
+}
+
+.user-bubble__lang-tag {
+  display: inline-block;
+  margin-top: 8px;
+  background: var(--sb-mint);
+  color: var(--sb-teal);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+/* ── Welcome Hero ── */
+.welcome-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 12px;
+  gap: 14px;
+}
+
+.welcome-hero__orb {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: var(--sb-teal);
+  color: #FFFFFF;
+  border: none;
+  font-size: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(11, 110, 91, 0.35);
+  transition: transform 150ms ease;
+}
+.welcome-hero__orb:active { transform: scale(0.95); }
+
+.welcome-hero__title {
+  font-family: var(--font-deva);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--sb-text);
+}
+
+.welcome-hero__sub {
+  font-size: 16px;
+  color: var(--sb-text-muted);
+}
+
+/* ── Waveform Card ── */
+.wave-card {
+  background: var(--sb-card);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 76px;
+}
+
+.wave-card__mic {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 50%;
+  background: var(--sb-mint);
+  color: var(--sb-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wave-card__mic--muted {
+  background: #ECEFF1;
+  color: #78909C;
+}
+
+.wave-card__bars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 52px;
+}
+
+.wave-bar {
+  width: 6px;
+  border-radius: 4px;
+  background: var(--sb-teal);
+  transition: height 100ms ease;
+}
+
+.wave-bar--muted {
+  background: #B0BEC5;
+}
+
+/* ── Structured Cards (Dept, Name/Age, Day, SMS, Queue, Fallback) ── */
+.seva-card {
+  background: var(--sb-card);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.dept-card__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dept-card__avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--sb-mint);
+  color: var(--sb-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.dept-card__title {
+  font-family: var(--font-deva);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--sb-text);
+}
+
+.dept-card__sub {
+  font-size: 15px;
+  color: var(--sb-text-muted);
+}
+
+.symptom-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  align-items: center;
+}
+
+.symptom-tag {
+  background: var(--sb-amber-soft);
+  color: var(--sb-amber-text);
+  font-family: var(--font-deva);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--sb-border);
+}
+.info-row:last-child { border-bottom: none; }
+
+.info-row__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.info-row__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--sb-bg);
+  color: var(--sb-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.info-row__label { font-size: 13px; color: var(--sb-text-muted); }
+.info-row__val {
+  font-family: var(--font-deva);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--sb-text);
+}
+
+.check-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sb-mint);
+  color: var(--sb-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+}
+
+/* ── Token Card (Solid Teal) ── */
+.seva-token-card {
+  background: var(--sb-teal);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 26px 20px;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(11, 110, 91, 0.3);
+}
+
+.seva-token-card__label {
+  font-family: var(--font-deva);
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.seva-token-card__number {
+  font-size: 68px;
+  font-weight: 900;
+  line-height: 1.05;
+  margin: 6px 0;
+}
+
+.seva-token-card__dept {
+  font-family: var(--font-deva);
+  font-size: 24px;
+  font-weight: 800;
+  margin-top: 6px;
+}
+
+.seva-token-card__meta {
+  font-family: var(--font-deva);
+  font-size: 16px;
+  opacity: 0.92;
+  margin-top: 6px;
+}
+
+/* ── SMS & Reminder Card ── */
+.sms-card {
+  background: var(--sb-card);
+  border: 2px solid var(--sb-green-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+/* ── Queue Split Cards ── */
+.queue-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.queue-box {
+  border-radius: var(--radius-md);
+  padding: 18px 12px;
+  text-align: center;
+}
+
+.queue-box--white {
+  background: var(--sb-card);
+  border: 1px solid var(--sb-border);
+  color: var(--sb-text);
+}
+
+.queue-box--teal {
+  background: var(--sb-teal);
+  color: #FFFFFF;
+}
+
+.queue-box__num {
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-top: 4px;
+}
+
+.eta-pill {
+  background: var(--sb-amber-soft);
+  color: var(--sb-amber-text);
+  font-family: var(--font-deva);
+  font-size: 18px;
+  font-weight: 800;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  text-align: center;
+  align-self: center;
+}
+
+/* ── Retry & Numbered Dept Fallback ── */
+.retry-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--sb-card);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-family: var(--font-deva);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.retry-pill__badge {
+  background: var(--sb-amber-soft);
+  color: var(--sb-amber-text);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+}
+
+.dept-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--sb-border);
+  margin-bottom: 8px;
+  font-family: var(--font-deva);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.dept-list-item--active {
+  background: var(--sb-teal);
+  color: #FFFFFF;
+  border-color: var(--sb-teal);
+}
+
+.dept-list-item__num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+/* ── Bottom Persistent Voice Dock ── */
+.voice-dock {
+  background: var(--sb-card);
+  border-top: 1px solid var(--sb-border);
+  border-radius: 24px 24px 0 0;
+  padding: 14px 16px 18px;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.voice-dock__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.voice-dock__btn {
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  border-radius: 50%;
+  border: none;
+  color: #FFFFFF;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+.voice-dock__btn--listen { background: var(--sb-teal); }
+.voice-dock__btn--speak  { background: var(--sb-amber); }
+.voice-dock__btn--retry  { background: var(--sb-amber); }
+.voice-dock__btn--idle   { background: var(--sb-teal); }
+
+.voice-dock__status {
+  flex: 1;
+}
+
+.voice-dock__title {
+  font-family: var(--font-deva);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--sb-text);
+}
+
+.voice-dock__sub {
+  font-size: 13px;
+  color: var(--sb-text-muted);
+}
+
+.voice-dock__eq {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+}
+
+.voice-dock__eq-bar {
+  width: 4px;
+  border-radius: 3px;
+  transition: height 100ms ease;
+}
+
+.voice-dock__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.voice-dock__chip-label {
+  font-size: 14px;
+  color: var(--sb-text-muted);
+  font-weight: 600;
+}
+
+.voice-chip {
+  background: var(--sb-mint);
+  color: var(--sb-teal);
+  font-family: var(--font-deva);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ── Full-Screen Red Emergency Overlay ── */
+.emergency-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--sb-red);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px;
+  z-index: 999;
+}
+
+.emergency-screen__stop {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.emergency-screen__stop-sq {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background: #FFFFFF;
+}
+
+.emergency-screen__title {
+  font-family: var(--font-deva);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.emergency-screen__108 {
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.emergency-screen__call {
+  font-family: var(--font-deva);
+  font-size: 40px;
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+
+/* ==========================================================
+   Bolo OPD 8-Screen Figma UI Extensions
+   ========================================================== */
+
+/* ── 5-Step Progress Bar ── */
+.step-progress {
+  background: var(--sb-card);
+  padding: 10px 16px 12px;
+  border-bottom: 1px solid var(--sb-border);
+}
+
+.step-progress__bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.step-progress__seg {
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: #DCE6E3;
+  transition: background 200ms ease;
+}
+
+.step-progress__seg--active {
+  background: var(--sb-teal);
+}
+
+.step-progress__label {
+  font-family: var(--font-deva);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sb-text-muted);
+}
+
+/* ── Prompt Bubble Subtext ── */
+.prompt-bubble__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prompt-bubble__sub {
+  font-size: 13px;
+  color: var(--sb-text-muted);
+  line-height: 1.35;
+}
+
+/* ── Screen 1: Welcome Amber Orb & Hint Bar ── */
+.welcome-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.welcome-hero__orb--amber {
+  width: 148px;
+  height: 148px;
+  background: var(--sb-amber);
+  box-shadow: 0 12px 30px rgba(234, 140, 30, 0.35);
+}
+
+.welcome-hint-bar {
+  width: 100%;
+  background: var(--sb-card);
+  border: 2px solid var(--sb-teal);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-deva);
+  font-size: 15px;
+  color: var(--sb-text-muted);
+  cursor: pointer;
+}
+
+.welcome-hint-bar__mic {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sb-mint);
+  color: var(--sb-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+/* ── Screens 2-4: Centered Teal Mic Footer ── */
+.mic-footer {
+  padding: 10px 16px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.center-mic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.center-mic__btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: none;
+  background: var(--sb-teal);
+  color: #FFFFFF;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(11, 110, 91, 0.3);
+  transition: transform 150ms ease;
+}
+.center-mic__btn:active { transform: scale(0.95); }
+.center-mic__btn--speak { background: var(--sb-amber); }
+
+.center-mic__label {
+  font-family: var(--font-deva);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sb-text-muted);
+}
+
+/* ── Screen 4: Spoken Pill inside Name/Age Card ── */
+.spoken-pill {
+  margin-top: 12px;
+  background: var(--sb-bg);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-full);
+  padding: 8px 12px;
+  font-family: var(--font-deva);
+  font-size: 14px;
+  color: var(--sb-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Screen 5: Day Selection Cards ── */
+.day-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.day-option-card {
+  background: var(--sb-card);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.day-option-card__title {
+  font-family: var(--font-deva);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--sb-text);
+}
+
+.day-option-card__sub {
+  font-family: var(--font-deva);
+  font-size: 13px;
+  color: var(--sb-text-muted);
+  margin-top: 2px;
+}
+
+.day-badge-low {
+  background: var(--sb-amber-soft);
+  color: var(--sb-amber-text);
+  font-family: var(--font-deva);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+.voice-hint-inline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-family: var(--font-deva);
+  font-size: 13px;
+  color: var(--sb-text-muted);
+}
+
+/* ── Screen 6: Success Banner + Split Token Card ── */
+.token-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.success-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-deva);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--sb-text);
+}
+
+.success-banner__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--sb-teal);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.token-split-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--sb-border);
+  background: var(--sb-card);
+  box-shadow: 0 8px 24px rgba(11, 110, 91, 0.14);
+}
+
+.token-split-card__top {
+  background: var(--sb-teal);
+  color: #FFFFFF;
+  text-align: center;
+  padding: 20px 16px;
+}
+
+.token-split-card__hosp {
+  font-family: var(--font-deva);
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.token-split-card__number {
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.05;
+  margin: 4px 0;
+}
+
+.token-split-card__sub {
+  font-family: var(--font-deva);
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.token-split-card__details {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.token-detail-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-deva);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--sb-text);
+}
+
+.token-detail-row__icon {
+  font-size: 18px;
+  width: 24px;
+  text-align: center;
+}
+
+/* ── Action Buttons (Screens 6-8) ── */
+.action-row-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-solid-teal,
+.btn-outline-teal {
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  font-family: var(--font-deva);
+  font-size: 16px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.btn-solid-teal {
+  background: var(--sb-teal);
+  color: #FFFFFF;
+  border: 2px solid var(--sb-teal);
+}
+
+.btn-outline-teal {
+  background: var(--sb-card);
+  color: var(--sb-teal);
+  border: 2px solid var(--sb-teal);
+}
+
+/* ── Screen 7: SMS Preview & Reminder Toggle ── */
+.sms-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sms-preview-box {
+  background: #F1FAF4;
+  border: 2px solid var(--sb-green-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sms-preview-box__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-deva);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--sb-teal);
+  margin-bottom: 4px;
+}
+
+.sms-preview-box__line {
+  font-family: var(--font-deva);
+  font-size: 15px;
+  color: var(--sb-text);
+  line-height: 1.4;
+}
+
+.reminder-card {
+  background: var(--sb-card);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reminder-card__bell {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--sb-amber-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.reminder-card__title {
+  font-family: var(--font-deva);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--sb-text);
+}
+
+.toggle-switch {
+  width: 48px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: #CBD5E1;
+  border: none;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.toggle-switch--on {
+  background: var(--sb-teal);
+  justify-content: flex-end;
+}
+
+.toggle-switch__knob {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+/* ── Screen 8: Queue Status Unified Card ── */
+.user-question-pill {
+  align-self: flex-end;
+  background: var(--sb-card);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-full);
+  padding: 8px 14px;
+  font-family: var(--font-deva);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sb-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.queue-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.queue-unified-card {
+  background: var(--sb-card);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-md);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.queue-unified-card__cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  text-align: center;
+}
+
+.queue-col__label {
+  font-family: var(--font-deva);
+  font-size: 13px;
+  color: var(--sb-text-muted);
+}
+
+.queue-col__num {
+  font-size: 46px;
+  font-weight: 900;
+  color: var(--sb-text);
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+.queue-col__num--teal {
+  color: var(--sb-teal);
+}
+
+.queue-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: #DCE6E3;
+  overflow: hidden;
+}
+
+.queue-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--sb-teal);
+  transition: width 300ms ease;
+}
+
+.queue-eta-box {
+  background: var(--sb-mint);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.queue-eta-box__icon {
+  font-size: 22px;
+}
+
+.queue-eta-box__title {
+  font-family: var(--font-deva);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--sb-teal);
+}
+
+.queue-eta-box__sub {
+  font-family: var(--font-deva);
+  font-size: 13px;
+  color: var(--sb-text-muted);
+}
+
+/* ── Zero-Login Upcoming & Recent Appointments ── */
+.my-bookings-btn {
+  width: 100%;
+  background: var(--sb-mint);
+  color: var(--sb-teal);
+  border: 2px solid var(--sb-teal);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-family: var(--font-deva);
+  font-size: 16px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.appt-history {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.appt-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.appt-section__title {
+  font-family: var(--font-deva);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--sb-text);
+}
+
+.appt-item {
+  background: var(--sb-card);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.appt-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.appt-item__token {
+  font-family: var(--font-deva);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--sb-teal);
+}
+
+.appt-item__badge {
+  font-family: var(--font-deva);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: #ECEFF1;
+  color: var(--sb-text-muted);
+}
+
+.appt-item__badge--upcoming {
+  background: var(--sb-mint);
+  color: var(--sb-teal);
+}
+
+.appt-item__dept {
+  font-family: var(--font-deva);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--sb-text);
+}
+
+.appt-item__meta {
+  font-family: var(--font-deva);
+  font-size: 14px;
+  color: var(--sb-text-muted);
+}
+
+.btn-speak-mini {
+  align-self: flex-start;
+  margin-top: 4px;
+  background: var(--sb-mint);
+  color: var(--sb-teal);
+  border: 1px solid var(--sb-teal);
+  border-radius: var(--radius-full);
+  padding: 6px 12px;
+  font-family: var(--font-deva);
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* ── Push-to-Talk Press & Hold States ── */
+.welcome-hero__orb,
+.center-mic__btn {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.welcome-hero__orb--holding {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 14px rgba(234, 140, 30, 0.25), 0 12px 30px rgba(234, 140, 30, 0.45);
+}
+
+.center-mic__btn--holding {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 12px rgba(11, 110, 91, 0.22), 0 8px 22px rgba(11, 110, 91, 0.4);
+}
+
+.center-mic__end {
+  background: transparent;
+  border: none;
+  color: var(--sb-text-muted);
+  font-family: var(--font-deva);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+/* ── Keyless Startup / API Key Notice ── */
+.key-notice {
+  background: var(--sb-amber-soft);
+  color: var(--sb-amber-text);
+  border: 1px solid var(--sb-amber);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
