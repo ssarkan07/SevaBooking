@@ -451,7 +451,7 @@ export function usePipecatVoice() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           text: lastBotText,
-          lang: detectedLang === 'unknown' ? 'hi-IN' : detectedLang,
+          language_code: detectedLang === 'unknown' ? 'hi-IN' : detectedLang,
         }),
       })
       if (!res.ok) {
@@ -499,7 +499,7 @@ export function usePipecatVoice() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             text,
-            lang: detectedLang === 'unknown' ? 'hi-IN' : detectedLang,
+            language_code: detectedLang === 'unknown' ? 'hi-IN' : detectedLang,
           }),
         })
         if (!res.ok) {

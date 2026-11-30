@@ -14,6 +14,14 @@ const LANG_LABEL = {
   unknown: 'ऑटो',
   'hi-IN': 'हिं',
   'mr-IN': 'मर',
+  'bn-IN': 'বাং',
+  'ta-IN': 'தமி',
+  'te-IN': 'తెలు',
+  'kn-IN': 'ಕನ್ನ',
+  'ml-IN': 'മല',
+  'gu-IN': 'ગુજ',
+  'pa-IN': 'ਪੰ',
+  'od-IN': 'ଓଡ଼ି',
   'en-IN': 'EN',
 }
 

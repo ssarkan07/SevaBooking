@@ -19,7 +19,19 @@ from pydantic import BaseModel, Field
 router = APIRouter()
 
 SARVAM_TTS_URL = "https://api.sarvam.ai/text-to-speech"
-SUPPORTED_LANGS = {"hi-IN", "mr-IN", "en-IN"}
+SUPPORTED_LANGS = {
+    "hi-IN",
+    "mr-IN",
+    "bn-IN",
+    "ta-IN",
+    "te-IN",
+    "kn-IN",
+    "ml-IN",
+    "gu-IN",
+    "pa-IN",
+    "od-IN",
+    "en-IN",
+}
 
 
 class TTSRequest(BaseModel):

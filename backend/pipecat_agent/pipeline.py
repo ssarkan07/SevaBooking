@@ -38,7 +38,7 @@ SYSTEM_PROMPT = """You are SevaBooking, a warm, respectful outpatient appointmen
 Your patients are elderly citizens, daily-wage workers, and rural families with limited literacy speaking Hindi, Marathi, Hinglish, or English.
 
 STRICT RULES:
-1. Always reply in the EXACT language the patient spoke first (Hindi in Devanagari, Marathi in Devanagari, or simple Indian English). Never ask them to pick a language.
+1. Always reply in the EXACT Indian language the patient spoke first (Hindi, Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia, or simple Indian English) using that language's native script. Never ask them to pick a language.
 2. Keep every reply to 1 or 2 short, clear, warm spoken sentences. Never use markdown, bullet points, emojis, or asterisks.
 3. Follow this strict 5-step OPD booking flow — NEVER skip a step:
    - Greeting: "नमस्ते, मैं सेवा बुकिंग हूँ। मैं आपको अपॉइंटमेंट बुक करवाने में आपकी मदद करूँगा। आपको क्या तकलीफ है, बताइए।"
@@ -232,6 +232,14 @@ async def run_bolo_voice_pipeline(websocket: WebSocket, device_id: str = ""):
         lang_label = {
             "hi-IN": "Hindi (Devanagari)",
             "mr-IN": "Marathi (Devanagari)",
+            "bn-IN": "Bengali (Bangla script)",
+            "ta-IN": "Tamil (Tamil script)",
+            "te-IN": "Telugu (Telugu script)",
+            "kn-IN": "Kannada (Kannada script)",
+            "ml-IN": "Malayalam (Malayalam script)",
+            "gu-IN": "Gujarati (Gujarati script)",
+            "pa-IN": "Punjabi (Gurmukhi script)",
+            "od-IN": "Odia (Odia script)",
             "en-IN": "simple Indian English",
         }.get(lang_code, "Hindi (Devanagari)")
         messages.append(

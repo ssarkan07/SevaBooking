@@ -33,22 +33,50 @@ _MARATHI_MARKERS = (
 )
 
 
+_SCRIPT_RANGES = (
+    ("\u0980", "\u09FF", "bn-IN"),  # Bengali
+    ("\u0A00", "\u0A7F", "pa-IN"),  # Gurmukhi (Punjabi)
+    ("\u0A80", "\u0AFF", "gu-IN"),  # Gujarati
+    ("\u0B00", "\u0B7F", "od-IN"),  # Odia
+    ("\u0B80", "\u0BFF", "ta-IN"),  # Tamil
+    ("\u0C00", "\u0C7F", "te-IN"),  # Telugu
+    ("\u0C80", "\u0CFF", "kn-IN"),  # Kannada
+    ("\u0D00", "\u0D7F", "ml-IN"),  # Malayalam
+)
+
+_LANG_PREFIX_MAP = {
+    "hi": "hi-IN",
+    "mr": "mr-IN",
+    "bn": "bn-IN",
+    "ta": "ta-IN",
+    "te": "te-IN",
+    "kn": "kn-IN",
+    "ml": "ml-IN",
+    "gu": "gu-IN",
+    "pa": "pa-IN",
+    "od": "od-IN",
+    "or": "od-IN",
+    "en": "en-IN",
+}
+
+
 def _detect_session_lang(text: str, frame_lang: object = None) -> str:
-    """Detect hi-IN, mr-IN, or en-IN from the patient's first spoken turn."""
+    """Detect any of the 11 Sarvam-supported languages from the first spoken turn."""
     if frame_lang:
         s = str(frame_lang).lower()
-        if "mr" in s:
-            return "mr-IN"
-        if "en" in s:
-            return "en-IN"
-        if "hi" in s:
-            return "hi-IN"
+        for prefix, bcp47 in _LANG_PREFIX_MAP.items():
+            if s.startswith(prefix):
+                return bcp47
+
+    for ch in text:
+        for start, end, bcp47 in _SCRIPT_RANGES:
+            if start <= ch <= end:
+                return bcp47
 
     if any(marker in text for marker in _MARATHI_MARKERS):
         return "mr-IN"
 
-    has_devanagari = any("\u0900" <= ch <= "\u097F" for ch in text)
-    if has_devanagari:
+    if any("\u0900" <= ch <= "\u097F" for ch in text):
         return "hi-IN"
 
     return "en-IN"
@@ -104,6 +132,38 @@ class BoloSafetyProcessor(FrameProcessor):
                     "mr-IN": (
                         "कृपया आत्ताच १०८ वर कॉल करा आणि एकटे राहू नका. कोणासोबत तरी हॉस्पिटलमध्ये या, "
                         "मी इमर्जन्सी विंगमध्ये खबर दिली आहे. तुम्ही पोहोचण्याआधीच डॉक्टर तिथे हजर असतील."
+                    ),
+                    "bn-IN": (
+                        "দয়া করে এখনই ১০৮ নম্বরে কল করুন এবং একা থাকবেন না। কারো সাথে হাসপাতালে যান, "
+                        "আমি ইমার্জেন্সি উইংয়ে খবর দিয়েছি। আপনি পৌঁছানোর আগেই ডাক্তার সেখানে থাকবেন।"
+                    ),
+                    "ta-IN": (
+                        "தயவுசெய்து உடனே 108-க்கு அழைக்கவும், தனியாக இருக்க வேண்டாம். யாருடனாவது மருத்துவமனைக்குச் செல்லுங்கள், "
+                        "நான் அவசர சிகிச்சைப் பிரிவுக்குத் தெரிவித்துவிட்டேன். நீங்கள் செல்வதற்கு முன்பே மருத்துவர் தயாராக இருப்பார்."
+                    ),
+                    "te-IN": (
+                        "దయచేసి వెంటనే 108కి కాల్ చేయండి మరియు ఒంటరిగా ఉండకండి. ఎవరితోనైనా ఆసుపత్రికి వెళ్ళండి, "
+                        "నేను ఎమర్జెన్సీ వింగ్‌కు సమాచారం ఇచ్చాను. మీరు చేరుకునేలోపే డాక్టర్ అక్కడ సిద్ధంగా ఉంటారు."
+                    ),
+                    "kn-IN": (
+                        "ದಯವಿಟ್ಟು ತಕ್ಷಣ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ ಮತ್ತು ಒಬ್ಬರೇ ಇರಬೇಡಿ. ಯಾರೊಂದಿಗಾದರೂ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ, "
+                        "ನಾನು ಎಮರ್ಜೆನ್ಸಿ ವಿಂಗ್‌ಗೆ ಮಾಹಿತಿ ನೀಡಿದ್ದೇನೆ. ನೀವು ತಲುಪುವ ಮೊದಲೇ ವೈದ್ಯರು ಅಲ್ಲಿ ಇರುತ್ತಾರೆ."
+                    ),
+                    "ml-IN": (
+                        "ദയവായി ഉടൻ 108-ൽ വിളിക്കുക, ഒറ്റയ്ക്ക് ഇരിക്കരുത്. ആരുടെയെങ്കിലും കൂടെ ആശുപത്രിയിൽ പോകൂ, "
+                        "ഞാൻ എമർജൻസി വിംഗിൽ വിവരം അറിയിച്ചിട്ടുണ്ട്. നിങ്ങൾ എത്തുന്നതിന് മുമ്പ് ഡോക്ടർ അവിടെ ഉണ്ടാകും."
+                    ),
+                    "gu-IN": (
+                        "કૃપા કરીને અત્યારે જ 108 પર કૉલ કરો અને એકલા ન રહો. કોઈની સાથે હોસ્પિટલ જાઓ, "
+                        "મેં ઇમરજન્સી વિંગમાં જાણ કરી દીધી છે. તમારા પહોંચતા પહેલા ડૉક્ટર ત્યાં હાજર હશે."
+                    ),
+                    "pa-IN": (
+                        "ਕਿਰਪਾ ਕਰਕੇ ਹੁਣੇ 108 ਤੇ ਕਾਲ ਕਰੋ ਅਤੇ ਇਕੱਲੇ ਨਾ ਰਹੋ। ਕਿਸੇ ਦੇ ਨਾਲ ਹਸਪਤਾਲ ਜਾਓ, "
+                        "ਮੈਂ ਐਮਰਜੈਂਸੀ ਵਿੰਗ ਨੂੰ ਸੂਚਿਤ ਕਰ ਦਿੱਤਾ ਹੈ। ਤੁਹਾਡੇ ਪਹੁੰਚਣ ਤੋਂ ਪਹਿਲਾਂ ਡਾਕਟਰ ਉੱਥੇ ਮੌਜੂਦ ਹੋਣਗੇ।"
+                    ),
+                    "od-IN": (
+                        "ଦୟାକରି ଏବେ 108 କୁ କଲ୍ କରନ୍ତୁ ଏବଂ ଏକା ରୁହନ୍ତୁ ନାହିଁ। କାହା ସହିତ ହସ୍ପିଟାଲକୁ ଯାଆନ୍ତୁ, "
+                        "ମୁଁ ଇମର୍ଜେନ୍ସି ୱିଙ୍ଗକୁ ଖବର ଦେଇସାରିଛି। ଆପଣ ପହଞ୍ଚିବା ପୂର୍ବରୁ ଡାକ୍ତର ସେଠାରେ ଉପସ୍ଥିତ ରହିବେ।"
                     ),
                     "en-IN": (
                         "Please call 108 right now and do not stay alone. Go to the hospital with someone—"
