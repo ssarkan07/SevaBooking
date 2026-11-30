@@ -154,9 +154,12 @@ def book_slot(
         if not dept_info or not slot or slot["booked"] >= slot["total"]:
             return None
 
-        assigned_token = slot["next_token"]
+        queue_current = _SESSION_DATA["queue"].get(dept, {}).get("current_token", 0)
+        global_next = _SESSION_DATA.get("_global_next_token", 1)
+        assigned_token = max(slot["next_token"], queue_current + 1, global_next)
+        _SESSION_DATA["_global_next_token"] = assigned_token + 1
         slot["booked"] += 1
-        slot["next_token"] += 1
+        slot["next_token"] = assigned_token + 1
         booking_ref = f"SB-{day_date.replace('-', '')}-{assigned_token:04d}-{uuid.uuid4().hex[:4].upper()}"
 
         return {
@@ -198,14 +201,13 @@ def book_slot(
 
             cur.execute(
                 """
-                SELECT COALESCE(MAX(token_number), 0) + 1 AS max_next
-                FROM appointments
-                WHERE department_id = %s AND slot_date = %s::date
+                SELECT COALESCE((SELECT MAX(token_number) FROM appointments), 0) + 1 AS global_next,
+                       COALESCE((SELECT current_token FROM queue_status WHERE department_id = %s), 0) + 1 AS queue_next
                 """,
-                (row["department_id"], day_date),
+                (row["department_id"],),
             )
-            max_next = cur.fetchone()["max_next"]
-            assigned_token = max(row["next_token"], max_next)
+            seq = cur.fetchone()
+            assigned_token = max(row["next_token"], seq["global_next"], seq["queue_next"])
             booking_ref = (
                 f"SB-{day_date.replace('-', '')}-{assigned_token:04d}-"
                 f"{uuid.uuid4().hex[:4].upper()}"

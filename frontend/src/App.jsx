@@ -1,5 +1,6 @@
 /**
- * App.jsx — Bolo OPD 8-Screen Figma UI wired to Pipecat Real-Time Voice
+ * App.jsx — SevaBooking 8-Screen Figma UI wired to Pipecat Real-Time Voice
+ * Localized across all 11 Sarvam AI Indian languages.
  */
 
 import React from 'react'
@@ -21,6 +22,7 @@ import {
 } from './components/LiveCards'
 import SevaHeader from './components/SevaHeader'
 import StepProgressBar from './components/StepProgressBar'
+import { t } from './data/translations'
 import { usePipecatVoice } from './hooks/usePipecatVoice'
 import './styles/global.css'
 
@@ -44,6 +46,7 @@ export default function App() {
     detectedLang,
     voiceError,
     appointments,
+    selectLanguage,
     startHoldingMic,
     stopHoldingMic,
     endSession,
@@ -74,9 +77,9 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <SevaHeader detectedLang={detectedLang} />
+      <SevaHeader detectedLang={detectedLang} onSelectLang={selectLanguage} />
 
-      {showStepBar && <StepProgressBar step={step} />}
+      {showStepBar && <StepProgressBar step={step} lang={detectedLang} />}
 
       {isEmergency && (
         <EmergencyScreen
@@ -94,7 +97,9 @@ export default function App() {
         )}
 
         {activeCard === 'queue' && (
-          <UserQuestionPill text={lastUserText || 'मेरा टोकन कब आएगा?'} />
+          <UserQuestionPill
+            text={lastUserText || t(detectedLang, 'queueQuestion')}
+          />
         )}
 
         {activeCard !== 'token' &&
@@ -105,6 +110,7 @@ export default function App() {
 
         {activeCard === 'welcome' && (
           <WelcomeHero
+            lang={detectedLang}
             isHolding={isHoldingMic}
             onHoldStart={startHoldingMic}
             onHoldEnd={stopHoldingMic}
@@ -116,6 +122,7 @@ export default function App() {
         {activeCard === 'my_appointments' && (
           <MyAppointmentsCard
             appointments={appointments}
+            lang={detectedLang}
             onSpeak={speakAppointment}
             onBack={closeMyAppointments}
           />
@@ -126,24 +133,30 @@ export default function App() {
         )}
 
         {activeCard === 'listening' && lastUserText && (
-          <UserSpeechBubble text={lastUserText} />
+          <UserSpeechBubble text={lastUserText} lang={detectedLang} />
         )}
 
-        {activeCard === 'dept_confirm' && <DeptConfirmCard data={cardData} />}
+        {activeCard === 'dept_confirm' && (
+          <DeptConfirmCard data={cardData} lang={detectedLang} />
+        )}
 
         {activeCard === 'name_age_prompt' && (
           <NameAgeCard
             name={patientInfo.name}
             age={patientInfo.age}
             spokenText={patientInfo.spokenText}
+            lang={detectedLang}
           />
         )}
 
-        {activeCard === 'day_select' && <DaySelectCard slotCounts={slotCounts} />}
+        {activeCard === 'day_select' && (
+          <DaySelectCard slotCounts={slotCounts} lang={detectedLang} />
+        )}
 
         {activeCard === 'token' && (bookedTokenData || cardData) && (
           <SevaTokenCard
             data={bookedTokenData || cardData}
+            lang={detectedLang}
             onRepeat={repeatLastBotSpeech}
             onSendSms={openSmsView}
           />
@@ -152,19 +165,25 @@ export default function App() {
         {activeCard === 'sms' && (
           <SMSConfirmCard
             data={bookedTokenData || cardData}
+            lang={detectedLang}
             onCheckQueue={requestQueueStatus}
             onRepeat={repeatLastBotSpeech}
           />
         )}
 
         {activeCard === 'queue' && (
-          <QueueStatusCard data={cardData} onRepeat={repeatLastBotSpeech} />
+          <QueueStatusCard
+            data={cardData}
+            lang={detectedLang}
+            onRepeat={repeatLastBotSpeech}
+          />
         )}
       </main>
 
       {showCenterMic && (
         <footer className="mic-footer">
           <CenterMicButton
+            lang={detectedLang}
             isHolding={isHoldingMic}
             isRecording={isRecording}
             isSpeaking={isSpeaking}

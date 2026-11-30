@@ -89,11 +89,12 @@ class BoloSafetyProcessor(FrameProcessor):
         self,
         emit_ui_event: UiEventCallback | None = None,
         on_lang_locked: LangLockCallback | None = None,
+        initial_lang: str | None = None,
     ):
         super().__init__()
         self._emit_ui_event = emit_ui_event
         self._on_lang_locked = on_lang_locked
-        self.locked_lang: str | None = None
+        self.locked_lang: str | None = initial_lang or None
 
     async def process_frame(self, frame: Frame, direction: FrameDirection):
         await super().process_frame(frame, direction)

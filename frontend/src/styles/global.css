@@ -48,11 +48,12 @@ html, body {
 .app-shell {
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
+  height: 100dvh;
   max-width: 440px;
   margin: 0 auto;
   background: var(--sb-bg);
   position: relative;
+  overflow: hidden;
 }
 
 /* ── Top Header ── */
@@ -116,11 +117,13 @@ html, body {
 /* ── Main Scrollable Stage ── */
 .seva-stage {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding: 16px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* ── Assistant Prompt Bubble ── */
@@ -775,9 +778,12 @@ html, body {
 
 /* ── Screens 2-4: Centered Teal Mic Footer ── */
 .mic-footer {
-  padding: 10px 16px 20px;
+  flex-shrink: 0;
+  padding: 10px 16px 16px;
   display: flex;
   justify-content: center;
+  background: var(--sb-bg);
+  border-top: 1px solid var(--sb-border);
 }
 
 .center-mic {
@@ -1337,4 +1343,54 @@ html, body {
   font-size: 13px;
   font-weight: 700;
   line-height: 1.4;
+}
+
+/* ── Header Language Picker Dropdown ── */
+.lang-picker-wrap {
+  position: relative;
+}
+
+.seva-header__lang {
+  border: none;
+  cursor: pointer;
+}
+
+.lang-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: 205px;
+  max-height: 310px;
+  overflow-y: auto;
+  background: var(--sb-card);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+  padding: 6px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lang-menu__item {
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sb-text);
+  cursor: pointer;
+}
+
+.lang-menu__item:hover {
+  background: var(--sb-bg);
+}
+
+.lang-menu__item--active {
+  background: var(--sb-mint);
+  color: var(--sb-teal);
+  font-weight: 800;
 }

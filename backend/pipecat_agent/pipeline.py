@@ -54,7 +54,9 @@ STRICT RULES:
 8. Never invent or alter any token number, room number, doctor name, or timing."""
 
 
-async def run_bolo_voice_pipeline(websocket: WebSocket, device_id: str = ""):
+async def run_bolo_voice_pipeline(
+    websocket: WebSocket, device_id: str = "", preferred_lang: str = ""
+):
     """Run a live Pipecat voice session over the accepted FastAPI WebSocket."""
     api_key = os.getenv("SARVAM_API_KEY", "").strip()
     if not api_key or api_key == "your_sarvam_api_key_here":
@@ -114,24 +116,58 @@ async def run_bolo_voice_pipeline(websocket: WebSocket, device_id: str = ""):
     )
 
     session_state = {
+        "department": "",
         "patient_name": "",
         "patient_age": "",
+        "slot_counts": {},
+        "booked": False,
     }
+
+    state_msg = {
+        "role": "system",
+        "content": "BOOKING STATE: department=None, patient_name=None, patient_age=None. Collect step by step.",
+    }
+
+    def _sync_state_msg():
+        dept = session_state["department"] or "None"
+        name = session_state["patient_name"] or "None"
+        age = session_state["patient_age"] or "None"
+        if session_state["booked"]:
+            next_hint = "Appointment is already booked."
+        elif not session_state["department"]:
+            next_hint = "Ask for symptoms and call triage_symptoms."
+        elif not session_state["patient_name"] and not session_state["patient_age"]:
+            next_hint = "Once department is confirmed, ask for patient name and age, then call save_patient_details."
+        elif not session_state["patient_name"]:
+            next_hint = "patient_age is ALREADY SAVED. Do NOT ask for age again. Ask ONLY for patient_name and call save_patient_details."
+        elif not session_state["patient_age"]:
+            next_hint = "patient_name is ALREADY SAVED. Do NOT ask for name again. Ask ONLY for patient_age and call save_patient_details."
+        else:
+            next_hint = "BOTH patient_name and patient_age are ALREADY SAVED. NEVER ask for name or age again. Ask ONLY for the day of visiting (today, tomorrow, or day after), then call book_opd_slot."
+        state_msg["content"] = (
+            f"CURRENT BOOKING STATE (NEVER re-ask already saved fields): "
+            f"department={dept}, patient_name={name}, patient_age={age}. {next_hint}"
+        )
 
     # Register all hospital tools + emit Figma UI card events
     async def _handle_tool(params: FunctionCallParams):
         if params.function_name == "book_opd_slot":
             req_name = (params.arguments.get("patient_name") or session_state["patient_name"]).strip()
             req_age = str(params.arguments.get("patient_age") or session_state["patient_age"]).strip()
-            if not req_name or not req_age:
+            req_dept = (params.arguments.get("department") or session_state["department"]).strip()
+            if not req_dept or not req_name or not req_age:
                 await params.result_callback(
                     {
-                        "error": "Cannot book yet. Both patient_name and patient_age are required first.",
+                        "error": "Cannot book yet. department, patient_name, and patient_age are all required first.",
+                        "saved_department": session_state["department"],
                         "saved_name": session_state["patient_name"],
                         "saved_age": session_state["patient_age"],
                     }
                 )
                 return
+            params.arguments["patient_name"] = req_name
+            params.arguments["patient_age"] = req_age
+            params.arguments["department"] = req_dept
 
         result_json = await execute_opd_tool(
             params.function_name, params.arguments, device_id=device_id
@@ -147,7 +183,11 @@ async def run_bolo_voice_pipeline(websocket: WebSocket, device_id: str = ""):
                 not session_state["patient_age"] or parsed.get("replace_age")
             ):
                 session_state["patient_age"] = parsed["patient_age"]
+            _sync_state_msg()
 
+            is_complete = bool(
+                session_state["patient_name"] and session_state["patient_age"]
+            )
             await emit_ui_event(
                 {
                     "type": "card",
@@ -155,12 +195,22 @@ async def run_bolo_voice_pipeline(websocket: WebSocket, device_id: str = ""):
                     "data": {
                         "name": session_state["patient_name"],
                         "age": session_state["patient_age"],
-                        "complete": bool(
-                            session_state["patient_name"] and session_state["patient_age"]
-                        ),
+                        "complete": is_complete,
                     },
                 }
             )
+            if is_complete:
+                await emit_ui_event(
+                    {
+                        "type": "card",
+                        "card": "day_select",
+                        "data": {
+                            "slot_counts": session_state["slot_counts"],
+                            "patient_name": session_state["patient_name"],
+                            "patient_age": session_state["patient_age"],
+                        },
+                    }
+                )
             await params.result_callback(
                 {
                     "saved_name": session_state["patient_name"],
@@ -179,12 +229,15 @@ async def run_bolo_voice_pipeline(websocket: WebSocket, device_id: str = ""):
 
         if params.function_name == "triage_symptoms" and parsed.get("intent") == "SYMPTOM":
             dept = parsed.get("department") or "General Medicine"
+            session_state["department"] = dept
+            _sync_state_msg()
             dept_meta = _SESSION_DATA["departments"].get(dept, {})
             slot_counts = {}
             for day_key in ("today", "tomorrow", "day_after"):
                 s = get_next_available_slot(dept, day_key)
                 if s:
                     slot_counts[day_key] = s["available"]
+            session_state["slot_counts"] = slot_counts
             await emit_ui_event(
                 {
                     "type": "card",
@@ -199,6 +252,8 @@ async def run_bolo_voice_pipeline(websocket: WebSocket, device_id: str = ""):
                 }
             )
         elif params.function_name == "book_opd_slot" and parsed.get("token"):
+            session_state["booked"] = True
+            _sync_state_msg()
             dept_meta = _SESSION_DATA["departments"].get(parsed.get("department", ""), {})
             await emit_ui_event(
                 {
@@ -224,7 +279,7 @@ async def run_bolo_voice_pipeline(websocket: WebSocket, device_id: str = ""):
     for fn in OPD_FUNCTIONS:
         llm.register_function(fn.name, _handle_tool)
 
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+    messages = [{"role": "system", "content": SYSTEM_PROMPT}, state_msg]
     context = LLMContext(messages=messages, tools=OPD_TOOLS)
     context_aggregator = LLMContextAggregatorPair(context)
 
@@ -253,9 +308,13 @@ async def run_bolo_voice_pipeline(websocket: WebSocket, device_id: str = ""):
             }
         )
 
+    if preferred_lang:
+        await on_lang_locked(preferred_lang)
+
     safety_processor = BoloSafetyProcessor(
         emit_ui_event=emit_ui_event,
         on_lang_locked=on_lang_locked,
+        initial_lang=preferred_lang or None,
     )
     bot_observer = BotTranscriptObserver(emit_ui_event=emit_ui_event)
 

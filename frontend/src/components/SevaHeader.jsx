@@ -1,31 +1,17 @@
 /**
  * components/SevaHeader.jsx
  * -------------------------
- * Top bar matching the Bolo OPD Figma design:
- *  - Teal '+' medical cross badge
- *  - बोलो OPD title + सिविल अस्पताल, मालेगांव subtitle
- *  - Auto-detected language pill (हिं / मर / EN / ऑटो)
+ * Top bar matching the SevaBooking Figma design with tap-to-switch 11-language picker.
  */
 
-import React from 'react'
+import React, { useState } from 'react'
+import { LANG_OPTIONS, t } from '../data/translations'
 import { GlobeIcon } from './Icons'
 
-const LANG_LABEL = {
-  unknown: 'ऑटो',
-  'hi-IN': 'हिं',
-  'mr-IN': 'मर',
-  'bn-IN': 'বাং',
-  'ta-IN': 'தமி',
-  'te-IN': 'తెలు',
-  'kn-IN': 'ಕನ್ನ',
-  'ml-IN': 'മല',
-  'gu-IN': 'ગુજ',
-  'pa-IN': 'ਪੰ',
-  'od-IN': 'ଓଡ଼ି',
-  'en-IN': 'EN',
-}
+export default function SevaHeader({ detectedLang = 'hi-IN', onSelectLang }) {
+  const [open, setOpen] = useState(false)
+  const current = LANG_OPTIONS.find((l) => l.code === detectedLang)
 
-export default function SevaHeader({ detectedLang = 'unknown' }) {
   return (
     <header className="seva-header">
       <div className="seva-header__brand">
@@ -34,13 +20,43 @@ export default function SevaHeader({ detectedLang = 'unknown' }) {
         </div>
         <div>
           <div className="seva-header__title">SevaBooking</div>
-          <div className="seva-header__sub">सिविल अस्पताल, नासिक</div>
+          <div className="seva-header__sub">{t(detectedLang, 'hospitalSub')}</div>
         </div>
       </div>
 
-      <div className="seva-header__lang" aria-label="Detected language">
-        <GlobeIcon size={15} />
-        <span>{LANG_LABEL[detectedLang] || 'हिं'}</span>
+      <div className="lang-picker-wrap">
+        <button
+          type="button"
+          className="seva-header__lang"
+          aria-label="Select language"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <GlobeIcon size={15} />
+          <span>{current?.short || 'ऑटो'}</span>
+        </button>
+
+        {open && (
+          <div className="lang-menu" role="listbox" aria-label="Supported Indian languages">
+            {LANG_OPTIONS.map((opt) => (
+              <button
+                key={opt.code}
+                type="button"
+                role="option"
+                aria-selected={opt.code === detectedLang}
+                className={`lang-menu__item ${
+                  opt.code === detectedLang ? 'lang-menu__item--active' : ''
+                }`}
+                onClick={() => {
+                  onSelectLang?.(opt.code)
+                  setOpen(false)
+                }}
+              >
+                {opt.name}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </header>
   )

@@ -6,11 +6,11 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { t } from '../data/translations'
 
 const SAMPLE_RATE = 16000
-const INITIAL_GREETING =
-  'नमस्ते, मैं सेवा बुकिंग हूँ। मैं आपको अपॉइंटमेंट बुक करवाने में आपकी मदद करूँगा। आपको क्या तकलीफ है, बताइए।'
-const INITIAL_SUBTEXT = 'Namaste, main SevaBooking hoon. Aapko kya takleef hai, bataiye.'
+const INITIAL_GREETING = t('hi-IN', 'greeting')
+const INITIAL_SUBTEXT = t('hi-IN', 'greetingSub')
 
 function getOrCreateDeviceId() {
   try {
@@ -34,6 +34,14 @@ function detectBotStepCard(text) {
   const asksNameAge =
     (t.includes('नाम') && (t.includes('उम्र') || t.includes('आयु'))) ||
     (t.includes('नाव') && t.includes('वय')) ||
+    (t.includes('పేరు') && (t.includes('వయస్సు') || t.includes('వయసు'))) ||
+    (t.includes('பெயர்') && t.includes('வயது')) ||
+    (t.includes('নাম') && t.includes('বয়স')) ||
+    (t.includes('ಹೆಸರು') && t.includes('ವಯಸ್ಸು')) ||
+    (t.includes('പേര്') && t.includes('പ്രായം')) ||
+    (t.includes('નામ') && t.includes('ઉંમર')) ||
+    (t.includes('ਨਾਮ') && t.includes('ਉਮਰ')) ||
+    (t.includes('ନାମ') && t.includes('ବୟସ')) ||
     (t.includes('naam') && (t.includes('umar') || t.includes('umr') || t.includes('age'))) ||
     (t.includes('name') && t.includes('age'))
   if (asksNameAge) return 'name_age_prompt'
@@ -46,6 +54,15 @@ function detectBotStepCard(text) {
     t.includes('आज, कल') ||
     t.includes('आज कल') ||
     t.includes('आज, उद्या') ||
+    t.includes('ఏ రోజు') ||
+    t.includes('ఈరోజు, రేపు') ||
+    t.includes('எந்த நாள்') ||
+    t.includes('কোন দিন') ||
+    t.includes('ಯಾವ ದಿನ') ||
+    t.includes('ഏത് ദിവസം') ||
+    t.includes('કયા દિવસે') ||
+    t.includes('ਕਿਸ ਦਿਨ') ||
+    t.includes('କେଉଁ ଦିନ') ||
     t.includes('aaj, kal') ||
     t.includes('aaj kal') ||
     t.includes('which day') ||
@@ -79,6 +96,41 @@ function getSubtextForPrompt(text, card) {
   return ''
 }
 
+const WORD_NUMBERS = {
+  ek: '1', एक: '1', one: '1',
+  do: '2', दो: '2', two: '2',
+  teen: '3', तीन: '3', three: '3',
+  chaar: '4', char: '4', चार: '4', four: '4',
+  paanch: '5', panch: '5', पाँच: '5', पांच: '5', five: '5',
+  chhah: '6', chhe: '6', छह: '6', छे: '6', six: '6',
+  saat: '7', sat: '7', सात: '7', seven: '7',
+  aath: '8', ath: '8', आठ: '8', eight: '8',
+  nau: '9', नौ: '9', nine: '9',
+  das: '10', दस: '10', ten: '10',
+  gyarah: '11', ग्यारह: '11', eleven: '11',
+  barah: '12', बारह: '12', twelve: '12',
+  pandrah: '15', पंद्रह: '15', fifteen: '15',
+  bees: '20', बीस: '20', twenty: '20',
+  pachees: '25', pachis: '25', पच्चीस: '25',
+  tees: '30', तीस: '30', thirty: '30',
+  paintees: '35', पैंतीस: '35',
+  chalis: '40', चालीस: '40', forty: '40',
+  pachas: '50', पचास: '50', fifty: '50',
+  saath: '60', साठ: '60', sixty: '60',
+  sattar: '70', सत्तर: '70', seventy: '70',
+  assi: '80', अस्सी: '80', eighty: '80',
+}
+
+function extractAgeFromText(text) {
+  const digitMatch = text.match(/(\d{1,3})\s*(साल|वर्ष|वर्षे|సంవత్సరాలు|వయస్సు|వయసు|வயது|വയസ്സ്|વર્ષ|ਸਾਲ|ବର୍ଷ|years?|yrs?|saal|varsh)?/i)
+  if (digitMatch) return digitMatch[1]
+  const tokens = text.toLowerCase().replace(/[,।.]+/g, ' ').split(/\s+/)
+  for (const tok of tokens) {
+    if (WORD_NUMBERS[tok]) return WORD_NUMBERS[tok]
+  }
+  return ''
+}
+
 function mergeStickyNameAge(text, prev) {
   if (!text) return prev
   const t = text.trim()
@@ -88,23 +140,31 @@ function mergeStickyNameAge(text, prev) {
     lower.includes('change') ||
     lower.includes('गलत') ||
     lower.includes('wrong') ||
-    lower.includes('चूक')
+    lower.includes('चूक') ||
+    lower.includes('badlo')
 
-  const ageMatch = t.match(/(\d{1,3})\s*(साल|वर्ष|years?|yrs?|saal)?/i)
-  const extractedAge = ageMatch ? ageMatch[1] : ''
+  const extractedAge = extractAgeFromText(t)
+
+  const wordNumPattern = Object.keys(WORD_NUMBERS).join('|')
+  const fillerRegex = new RegExp(
+    `\\b(mera|meri|mere|naam|name|hai|hain|hoon|hu|huu|majha|nav|aahe|naa|peru|umar|umr|saal|varsh|ka|ki|ke|aur|and|is|am|i|my|age|years?|yrs?|old|${wordNumPattern})\\b`,
+    'gi'
+  )
 
   const cleanedName = t
-    .replace(/(\d{1,3})\s*(साल|वर्ष|years?|yrs?|saal)?/gi, '')
-    .replace(/(मेरा नाम|मरीज़ का नाम|नाम|माझं नाव|नाव|my name is|name is|patient name|उम्र|वय|age|बदलो|बदलना है|change|hai|है|आहे)/gi, '')
+    .replace(/(\d{1,3})\s*(साल|वर्ष|वर्षे|సంవత్సరాలు|వయస్సు|వయసు|வயது|വയസ്സ്|વર્ષ|ਸਾਲ|ବର୍ଷ|years?|yrs?|saal|varsh)?/gi, '')
+    .replace(/(मेरा नाम|मरीज़ का नाम|नाम|माझं नाव|नाव|నా పేరు|పేరు|என் பெயர்|பெயர்|আমার নাম|নাম|મારું નામ|નામ|ਮੇਰਾ ਨਾਮ|ਨਾਮ|ମୋର ନାମ|ନାମ|उम्र|वय|వయస్సు|వయసు|வயது|വയസ്സ്|ઉંમર|ਉਮਰ|ବୟସ|बदलो|बदलना है|है|आहे|हूँ)/gi, '')
+    .replace(fillerRegex, '')
     .replace(/[,।.]+/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim()
 
   const nextName =
-    cleanedName && (!prev.name || wantsChange || lower.includes('नाम') || lower.includes('name') || lower.includes('नाव'))
+    cleanedName && (!prev.name || wantsChange || lower.includes('नाम') || lower.includes('name') || lower.includes('naam') || lower.includes('नाव'))
       ? cleanedName
       : prev.name
   const nextAge =
-    extractedAge && (!prev.age || wantsChange || lower.includes('उम्र') || lower.includes('age') || lower.includes('वय') || !prev.age)
+    extractedAge && (!prev.age || wantsChange || lower.includes('उम्र') || lower.includes('umar') || lower.includes('age') || lower.includes('वय') || !prev.age)
       ? extractedAge
       : prev.age
 
@@ -128,12 +188,26 @@ export function usePipecatVoice() {
   const [bookedTokenData, setBookedTokenData] = useState(null)
   const [slotCounts, setSlotCounts] = useState({})
   const [patientInfo, setPatientInfo] = useState({ name: '', age: '', spokenText: '' })
-  const [lastBotText, setLastBotText] = useState(INITIAL_GREETING)
+  const [lastBotText, setLastBotText] = useState(() => {
+    try {
+      const saved = localStorage.getItem('seva_lang') || 'hi-IN'
+      return t(saved, 'greeting')
+    } catch {
+      return INITIAL_GREETING
+    }
+  })
   const [lastUserText, setLastUserText] = useState('')
-  const [detectedLang, setDetectedLang] = useState('hi-IN')
+  const [detectedLang, setDetectedLang] = useState(() => {
+    try {
+      return localStorage.getItem('seva_lang') || 'hi-IN'
+    } catch {
+      return 'hi-IN'
+    }
+  })
   const [voiceError, setVoiceError] = useState('')
   const [appointments, setAppointments] = useState({ upcoming: [], recent: [] })
   const deviceIdRef = useRef(getOrCreateDeviceId())
+  const manualLangRef = useRef(false)
 
   const fetchMyAppointments = useCallback(async () => {
     const devId = deviceIdRef.current
@@ -255,6 +329,13 @@ export function usePipecatVoice() {
     try {
       setVoiceError('')
       setIsProcessing(true)
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setIsProcessing(false)
+        setVoiceError(
+          'Microphone requires HTTPS or localhost. Open via Chrome Port Forwarding (localhost:5173) or an https:// tunnel.'
+        )
+        return
+      }
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
           echoCancellation: true,
@@ -265,12 +346,18 @@ export function usePipecatVoice() {
       streamRef.current = stream
 
       const AudioCtx = window.AudioContext || window.webkitAudioContext
-      const playCtx = new AudioCtx({ sampleRate: SAMPLE_RATE })
+      let playCtx
+      try {
+        playCtx = new AudioCtx({ sampleRate: SAMPLE_RATE })
+      } catch {
+        playCtx = new AudioCtx()
+      }
       await playCtx.resume()
       playCtxRef.current = playCtx
       nextPlayTimeRef.current = playCtx.currentTime
 
       const captureCtx = new AudioCtx()
+      await captureCtx.resume()
       await captureCtx.audioWorklet.addModule('/pcm-processor.js')
       captureCtxRef.current = captureCtx
 
@@ -280,8 +367,12 @@ export function usePipecatVoice() {
 
       const proto = window.location.protocol === 'https:' ? 'wss' : 'ws'
       const devId = deviceIdRef.current
-      const wsUrl = devId
-        ? `${proto}://${window.location.host}/ws/voice?device_id=${encodeURIComponent(devId)}`
+      const params = new URLSearchParams()
+      if (devId) params.set('device_id', devId)
+      if (manualLangRef.current && detectedLang) params.set('lang', detectedLang)
+      const qs = params.toString()
+      const wsUrl = qs
+        ? `${proto}://${window.location.host}/ws/voice?${qs}`
         : `${proto}://${window.location.host}/ws/voice`
       const ws = new WebSocket(wsUrl)
       ws.binaryType = 'arraybuffer'
@@ -338,12 +429,17 @@ export function usePipecatVoice() {
             if (msg.card === 'dept_confirm' && msg.data?.slot_counts) {
               setSlotCounts(msg.data.slot_counts)
             }
+            if (msg.card === 'day_select' && msg.data?.slot_counts) {
+              setSlotCounts(msg.data.slot_counts)
+            }
             if (msg.card === 'name_age_prompt' && msg.data) {
-              setPatientInfo((prev) => ({
-                name: msg.data.name || prev.name,
-                age: msg.data.age || prev.age,
-                spokenText: prev.spokenText,
-              }))
+              const updated = {
+                name: msg.data.name || patientInfoRef.current.name,
+                age: msg.data.age || patientInfoRef.current.age,
+                spokenText: patientInfoRef.current.spokenText,
+              }
+              patientInfoRef.current = updated
+              setPatientInfo(updated)
             }
             if (msg.card === 'token' && msg.data) {
               setBookedTokenData(msg.data)
@@ -363,7 +459,9 @@ export function usePipecatVoice() {
                 setDetectedLang(msg.lang)
               }
               if (activeCardRef.current === 'name_age_prompt') {
-                setPatientInfo((prev) => mergeStickyNameAge(msg.text, prev))
+                const merged = mergeStickyNameAge(msg.text, patientInfoRef.current)
+                patientInfoRef.current = merged
+                setPatientInfo(merged)
               }
             } else {
               setLastBotText(msg.text)
@@ -372,7 +470,7 @@ export function usePipecatVoice() {
                 const nextCard = detectBotStepCard(msg.text)
                 if (nextCard === 'day_select') {
                   const info = patientInfoRef.current
-                  if (info.name && info.age) {
+                  if (info.name || info.age) {
                     setActiveCard('day_select')
                   }
                 } else if (nextCard) {
@@ -392,12 +490,34 @@ export function usePipecatVoice() {
         stopSession()
       }
       ws.onerror = () => {
+        setVoiceError('Could not connect to voice server (/ws/voice). Check backend on port 8000.')
         stopSession()
       }
-    } catch {
+    } catch (err) {
+      setVoiceError(
+        err?.message
+          ? `Mic error: ${err.message}`
+          : 'Could not access microphone. Please allow mic permission in browser settings.'
+      )
+      isHoldingMicRef.current = false
+      setIsHoldingMic(false)
       stopSession()
     }
   }, [playPcmChunk, stopPlayback, stopSession])
+
+  const selectLanguage = useCallback((langCode) => {
+    manualLangRef.current = true
+    langLockedRef.current = true
+    setDetectedLang(langCode)
+    try {
+      localStorage.setItem('seva_lang', langCode)
+    } catch {
+      // ignore storage errors
+    }
+    if (activeCardRef.current === 'welcome') {
+      setLastBotText(t(langCode, 'greeting'))
+    }
+  }, [])
 
   const startHoldingMic = useCallback(async () => {
     isHoldingMicRef.current = true
@@ -600,6 +720,7 @@ export function usePipecatVoice() {
     detectedLang,
     voiceError,
     appointments,
+    selectLanguage,
     handleMicTap,
     startHoldingMic,
     stopHoldingMic,

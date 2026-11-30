@@ -13,7 +13,10 @@ async def voice_websocket(websocket: WebSocket):
     """Accept a client WebSocket and run the Pipecat live voice pipeline."""
     await websocket.accept()
     device_id = websocket.query_params.get("device_id", "")
+    preferred_lang = websocket.query_params.get("lang", "")
     try:
-        await run_bolo_voice_pipeline(websocket, device_id=device_id)
+        await run_bolo_voice_pipeline(
+            websocket, device_id=device_id, preferred_lang=preferred_lang
+        )
     except WebSocketDisconnect:
         pass
